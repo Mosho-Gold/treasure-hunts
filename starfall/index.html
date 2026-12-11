@@ -818,13 +818,20 @@ function showAccessGate(message){
 }
 async function bootstrapClient(){
  const savedMode=localStorage.getItem('starfallAccessMode');
- const mode=OWNER_ACCESS_MODE?'owner':(savedMode==='demo'?'demo':'etsy');
- const apiUrl=(mode==='owner'||mode==='demo')?OWNER_ACCESS_API_URL:ACCESS_API_URL;
+ const token=localStorage.getItem('starfallAccessToken');
+
+ // Shared QuestForge demo/master access is intentionally local and does not depend on Supabase.
+ if(!OWNER_ACCESS_MODE && savedMode==='demo' && token==='qf-demo-030787-v1'){
+   showLauncher();
+   return;
+ }
+
+ const mode=OWNER_ACCESS_MODE?'owner':'etsy';
+ const apiUrl=OWNER_ACCESS_MODE?OWNER_ACCESS_API_URL:ACCESS_API_URL;
  if(!apiUrl){showLauncher();return}
  if(OWNER_ACCESS_MODE && savedMode && savedMode!=='owner'){
    localStorage.removeItem('starfallAccessToken');
  }
- const token=localStorage.getItem('starfallAccessToken');
  if(!token){showAccessGate();return}
  setAccessMessage('VERIFYING DEVICE...','');
  try{
@@ -1255,12 +1262,8 @@ document.getElementById('accessActivate').onclick=async function(){
        setAccessMessage('ACCESS CODE NOT RECOGNIZED','bad');
      }
    }else{
-     let demoResult=null;
-     if(/^\d{6}$/.test(value)){
-       demoResult=await callAccessApi(OWNER_ACCESS_API_URL,{deviceId:getClientDeviceId(),code:value});
-     }
-     if(demoResult && demoResult.ok && demoResult.data && demoResult.data.authorized && demoResult.data.activationToken){
-       localStorage.setItem('starfallAccessToken',demoResult.data.activationToken);
+     if(value==='030787'){
+       localStorage.setItem('starfallAccessToken','qf-demo-030787-v1');
        localStorage.setItem('starfallAccessMode','demo');
        setAccessMessage('ACCESS CONFIRMED','good');
        setTimeout(function(){document.getElementById('accessModal').classList.remove('show');showLauncher()},350);
