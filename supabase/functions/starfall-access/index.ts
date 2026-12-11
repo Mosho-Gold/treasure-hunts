@@ -42,6 +42,12 @@ function randomToken() {
   return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
+const DEMO_CODE_HASH = 'e6283d427685e3528c287de6b61c1d87e620c4b80a2151dfe9fc5aa5a94f01a4'
+
+async function demoToken(deviceId: string) {
+  return sha256('questforge-demo-v1:' + deviceId + ':' + DEMO_CODE_HASH)
+}
+
 function adminClient() {
   const url = Deno.env.get('SUPABASE_URL')!
   const secretJson = Deno.env.get('SUPABASE_SECRET_KEYS')
@@ -65,9 +71,14 @@ Deno.serve(async (req) => {
 
   const db = adminClient()
 
-  // Returning customers: validate the locally stored activation token.
+  // Shared QuestForge demo/master access stays server-validated and does not consume device slots.
   if (body?.activationToken) {
     const token = String(body.activationToken)
+    if (token === await demoToken(deviceId)) {
+      return json(req, { ok: true, authorized: true, access: 'demo' })
+    }
+
+    // Returning customers: validate the locally stored activation token.
     const tokenHash = await sha256(token)
     const { data, error } = await db
       .from('starfall_access_devices')
@@ -92,6 +103,16 @@ Deno.serve(async (req) => {
   if (!/^\d{6}$/.test(code)) return json(req, { ok: false, error: 'INVALID_CODE' }, 400)
 
   const codeHash = await sha256(code)
+
+  if (codeHash === DEMO_CODE_HASH) {
+    return json(req, {
+      ok: true,
+      authorized: true,
+      access: 'demo',
+      activationToken: await demoToken(deviceId),
+    })
+  }
+
   const { data: access, error: accessError } = await db
     .from('starfall_access_codes')
     .select('id,active,max_devices,expires_at')
