@@ -572,10 +572,10 @@ button:not(:disabled):not(.locked):active{
   <div class="modal-card access-card">
     <div class="launcher-kicker">PROJECT: STARFALL</div>
     <div class="access-title">CREW ACCESS</div>
-    <p class="access-copy" id="accessCopy">Enter your Etsy order number to verify your STARFALL purchase and activate this device.</p>
-    <input id="accessCodeInput" class="access-input" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="20" placeholder="Etsy order number" aria-label="Etsy order number">
-    <div id="accessMessage" class="access-message">AWAITING ETSY ORDER NUMBER</div>
-    <button class="primary" id="accessActivate" style="width:100%;margin-top:5px">VERIFY PURCHASE</button>
+    <p class="access-copy" id="accessCopy">Enter order number or a valid access code to activate STARFALL on this device.</p>
+    <input id="accessCodeInput" class="access-input" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="20" placeholder="Entry code" aria-label="STARFALL entry code">
+    <div id="accessMessage" class="access-message">AWAITING ENTRY CODE</div>
+    <button class="primary" id="accessActivate" style="width:100%;margin-top:5px">CONTINUE</button>
     <div class="access-help" id="accessHelp">Each paid STARFALL Etsy order can activate up to 3 devices. Reopening STARFALL on an activated device does not use another activation.</div>
   </div>
 </div>
@@ -735,7 +735,6 @@ const GAME_MASTER_PIN='1801';
 const ACCESS_API_URL='https://txqomkghtxfhwvvhjpbo.supabase.co/functions/v1/starfall-etsy-verify';
 const OWNER_ACCESS_API_URL='https://txqomkghtxfhwvvhjpbo.supabase.co/functions/v1/starfall-access';
 const OWNER_ACCESS_MODE=new URLSearchParams(window.location.search).get('owner')==='1';
-const ACTIVE_ACCESS_API_URL=OWNER_ACCESS_MODE?OWNER_ACCESS_API_URL:ACCESS_API_URL;
 const missions=[
  {id:1,title:'POWER CORE',desc:'Cross the laser field and verify the replacement core'},
  {id:2,title:'POWER ROUTING',desc:'Solve the routing logic and restore power flow'},
@@ -780,8 +779,8 @@ function setAccessMessage(text,kind){
  el.textContent=text;
  el.className='access-message'+(kind?' '+kind:'');
 }
-async function callAccessApi(payload){
- const r=await fetch(ACTIVE_ACCESS_API_URL,{
+async function callAccessApi(apiUrl,payload){
+ const r=await fetch(apiUrl,{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify(payload)
@@ -803,32 +802,33 @@ function showAccessGate(message){
    input.maxLength=6;
    input.placeholder='000000';
    input.setAttribute('aria-label','STARFALL owner/test access code');
-   help.textContent='Owner/test mode only. Public customers verify with their Etsy order number.';
+   help.textContent='Owner/test mode only. Public customers use the normal entry screen.';
    button.textContent='ACTIVATE STARFALL';
    setAccessMessage(message||'AWAITING OWNER ACCESS CODE','');
  }else{
-   copy.textContent='Enter your Etsy order number to verify your STARFALL purchase and activate this device.';
+   copy.textContent='Enter order number or a valid access code to activate STARFALL on this device.';
    input.maxLength=20;
-   input.placeholder='Etsy order number';
-   input.setAttribute('aria-label','Etsy order number');
-   help.textContent='Each paid STARFALL Etsy order can activate up to 3 devices. Reopening STARFALL on an activated device does not use another activation.';
-   button.textContent='VERIFY PURCHASE';
-   setAccessMessage(message||'AWAITING ETSY ORDER NUMBER','');
+   input.placeholder='Entry code';
+   input.setAttribute('aria-label','STARFALL entry code');
+   help.textContent='Paid Etsy orders can activate up to 3 devices. Valid demo access codes can also be entered here.';
+   button.textContent='CONTINUE';
+   setAccessMessage(message||'AWAITING ENTRY CODE','');
  }
  setTimeout(function(){input.focus()},80);
 }
 async function bootstrapClient(){
- if(!ACTIVE_ACCESS_API_URL){showLauncher();return}
- const mode=OWNER_ACCESS_MODE?'owner':'etsy';
  const savedMode=localStorage.getItem('starfallAccessMode');
- if(savedMode && savedMode!==mode){
+ const mode=OWNER_ACCESS_MODE?'owner':(savedMode==='demo'?'demo':'etsy');
+ const apiUrl=(mode==='owner'||mode==='demo')?OWNER_ACCESS_API_URL:ACCESS_API_URL;
+ if(!apiUrl){showLauncher();return}
+ if(OWNER_ACCESS_MODE && savedMode && savedMode!=='owner'){
    localStorage.removeItem('starfallAccessToken');
  }
  const token=localStorage.getItem('starfallAccessToken');
  if(!token){showAccessGate();return}
  setAccessMessage('VERIFYING DEVICE...','');
  try{
-   const result=await callAccessApi({deviceId:getClientDeviceId(),activationToken:token});
+   const result=await callAccessApi(apiUrl,{deviceId:getClientDeviceId(),activationToken:token});
    if(result.ok && result.data && result.data.authorized){
      localStorage.setItem('starfallAccessMode',mode);
      showLauncher();
@@ -1239,37 +1239,51 @@ document.getElementById('ackHomeTransmission').onclick=function(){
 document.getElementById('accessActivate').onclick=async function(){
  const button=this;
  const value=(document.getElementById('accessCodeInput').value||'').replace(/\D/g,'');
- let payload;
- if(OWNER_ACCESS_MODE){
-   if(!/^\d{6}$/.test(value)){setAccessMessage('ENTER YOUR 6-DIGIT OWNER ACCESS CODE','bad');return}
-   payload={deviceId:getClientDeviceId(),code:value};
- }else{
-   if(!/^\d{6,20}$/.test(value)){setAccessMessage('ENTER YOUR ETSY ORDER NUMBER','bad');return}
-   payload={deviceId:getClientDeviceId(),orderNumber:value};
- }
+ if(!value){setAccessMessage(OWNER_ACCESS_MODE?'ENTER YOUR 6-DIGIT OWNER ACCESS CODE':'ENTER AN ORDER NUMBER OR ACCESS CODE','bad');return}
  button.disabled=true;
- setAccessMessage(OWNER_ACCESS_MODE?'VERIFYING ACCESS...':'VERIFYING ETSY PURCHASE...','');
+ setAccessMessage('VERIFYING ACCESS...','');
  try{
-   const result=await callAccessApi(payload);
-   if(result.ok && result.data && result.data.authorized && result.data.activationToken){
-     localStorage.setItem('starfallAccessToken',result.data.activationToken);
-     localStorage.setItem('starfallAccessMode',OWNER_ACCESS_MODE?'owner':'etsy');
-     setAccessMessage(OWNER_ACCESS_MODE?'ACCESS CONFIRMED':'PURCHASE VERIFIED','good');
-     setTimeout(function(){
-       document.getElementById('accessModal').classList.remove('show');
-       showLauncher();
-     },350);
+   if(OWNER_ACCESS_MODE){
+     if(!/^\d{6}$/.test(value)){setAccessMessage('ENTER YOUR 6-DIGIT OWNER ACCESS CODE','bad');button.disabled=false;return}
+     const result=await callAccessApi(OWNER_ACCESS_API_URL,{deviceId:getClientDeviceId(),code:value});
+     if(result.ok && result.data && result.data.authorized && result.data.activationToken){
+       localStorage.setItem('starfallAccessToken',result.data.activationToken);
+       localStorage.setItem('starfallAccessMode','owner');
+       setAccessMessage('ACCESS CONFIRMED','good');
+       setTimeout(function(){document.getElementById('accessModal').classList.remove('show');showLauncher()},350);
+     }else{
+       setAccessMessage('ACCESS CODE NOT RECOGNIZED','bad');
+     }
    }else{
-     const error=result.data&&result.data.error;
-     if(error==='DEVICE_LIMIT_REACHED')setAccessMessage('DEVICE LIMIT REACHED • CONTACT THE SELLER','bad');
-     else if(error==='ORDER_NOT_FOUND')setAccessMessage('ETSY ORDER NOT FOUND','bad');
-     else if(error==='ORDER_NOT_PAID')setAccessMessage('ETSY ORDER IS NOT YET PAID','bad');
-     else if(error==='ORDER_CANCELED')setAccessMessage('THIS ETSY ORDER WAS CANCELED','bad');
-     else if(error==='STARFALL_NOT_IN_ORDER')setAccessMessage('THIS ORDER DOES NOT INCLUDE STARFALL','bad');
-     else if(error==='STARFALL_LISTING_NOT_CONFIGURED')setAccessMessage('STARFALL PURCHASE VERIFICATION IS NOT YET CONFIGURED','bad');
-     else if(error==='ETSY_NOT_CONNECTED' || error==='ETSY_LOOKUP_FAILED')setAccessMessage('ETSY VERIFICATION IS TEMPORARILY UNAVAILABLE','bad');
-     else if(error==='CODE_EXPIRED')setAccessMessage('THIS ACCESS CODE HAS EXPIRED','bad');
-     else setAccessMessage(OWNER_ACCESS_MODE?'ACCESS CODE NOT RECOGNIZED':'ORDER COULD NOT BE VERIFIED','bad');
+     let demoResult=null;
+     if(/^\d{6}$/.test(value)){
+       demoResult=await callAccessApi(OWNER_ACCESS_API_URL,{deviceId:getClientDeviceId(),code:value});
+     }
+     if(demoResult && demoResult.ok && demoResult.data && demoResult.data.authorized && demoResult.data.activationToken){
+       localStorage.setItem('starfallAccessToken',demoResult.data.activationToken);
+       localStorage.setItem('starfallAccessMode','demo');
+       setAccessMessage('ACCESS CONFIRMED','good');
+       setTimeout(function(){document.getElementById('accessModal').classList.remove('show');showLauncher()},350);
+     }else{
+       if(!/^\d{6,20}$/.test(value)){setAccessMessage('ENTER A VALID ORDER NUMBER OR ACCESS CODE','bad');button.disabled=false;return}
+       const result=await callAccessApi(ACCESS_API_URL,{deviceId:getClientDeviceId(),orderNumber:value});
+       if(result.ok && result.data && result.data.authorized && result.data.activationToken){
+         localStorage.setItem('starfallAccessToken',result.data.activationToken);
+         localStorage.setItem('starfallAccessMode','etsy');
+         setAccessMessage('ACCESS CONFIRMED','good');
+         setTimeout(function(){document.getElementById('accessModal').classList.remove('show');showLauncher()},350);
+       }else{
+         const error=result.data&&result.data.error;
+         if(error==='DEVICE_LIMIT_REACHED')setAccessMessage('DEVICE LIMIT REACHED • CONTACT THE SELLER','bad');
+         else if(error==='ORDER_NOT_FOUND')setAccessMessage('ORDER OR ACCESS CODE NOT RECOGNIZED','bad');
+         else if(error==='ORDER_NOT_PAID')setAccessMessage('ETSY ORDER IS NOT YET PAID','bad');
+         else if(error==='ORDER_CANCELED')setAccessMessage('THIS ETSY ORDER WAS CANCELED','bad');
+         else if(error==='STARFALL_NOT_IN_ORDER')setAccessMessage('THIS ORDER DOES NOT INCLUDE STARFALL','bad');
+         else if(error==='STARFALL_LISTING_NOT_CONFIGURED')setAccessMessage('STARFALL PURCHASE VERIFICATION IS NOT YET CONFIGURED','bad');
+         else if(error==='ETSY_NOT_CONNECTED' || error==='ETSY_LOOKUP_FAILED')setAccessMessage('VERIFICATION IS TEMPORARILY UNAVAILABLE','bad');
+         else setAccessMessage('ORDER OR ACCESS CODE COULD NOT BE VERIFIED','bad');
+       }
+     }
    }
  }catch(e){
    setAccessMessage('CONNECTION ERROR • CHECK INTERNET AND TRY AGAIN','bad');
