@@ -165,23 +165,17 @@ button:not(:disabled):not(.locked):active{
 @media(prefers-reduced-motion:reduce){
   .damage-fx .smoke,.damage-fx .spark,.repair-overlay.visible{animation:none}
 }
-.engine-menu-btn{
-  position:absolute;left:1.5%;top:1.8%;z-index:9;
-  border:2px solid #31d7ff;background:rgba(4,31,55,.93);color:#e8fbff;
-  border-radius:10px;padding:10px 12px;font-size:11px;font-weight:900;letter-spacing:.7px;
-  box-shadow:0 0 15px #21d7ff55
-}
-.engine-terminal-btn{
-  position:absolute;right:.7%;top:1.8%;z-index:8;
-  border:2px solid #31d7ff;background:rgba(4,31,55,.93);color:#e8fbff;
-  border-radius:9px;padding:8px 10px;font-size:9.5px;font-weight:900;letter-spacing:.6px;
-  box-shadow:0 0 13px #21d7ff44
+.engine-controls{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.engine-menu-btn,.engine-terminal-btn{
+  min-height:48px;padding:10px clamp(12px,2vw,20px);
+  border:2px solid #31d7ff;background:linear-gradient(#0b4667,#082e49);color:#e8fbff;
+  border-radius:10px;font-size:clamp(13px,2vw,17px);font-weight:900;letter-spacing:.5px;
+  box-shadow:0 0 14px #21d7ff44
 }
 .engine-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid #195275;border-radius:12px;background:#051426}
 .engine-status{font-size:10px;letter-spacing:1px;color:#8ec5de;font-weight:900;white-space:nowrap}
 @media(max-width:680px){
  .engine-map-wrap{border-radius:10px}
- .engine-terminal-btn{font-size:7px;padding:6px 7px;border-width:1px}.engine-menu-btn{font-size:8px;padding:7px 8px;border-width:1px}
  .engine-status-row{padding:8px}.engine-status{font-size:8px}
 }
 .engine-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px;padding:10px;border:1px solid #195275;border-radius:12px;background:#051426}
@@ -237,77 +231,16 @@ button:not(:disabled):not(.locked):active{
 .intro-ui{display:grid;gap:8px;margin:13px 0}
 .intro-row{padding:10px;border:1px solid #1f6288;border-radius:10px;background:#061a30;color:#bfeaff;font-size:12px;line-height:1.4}
 .intro-row strong{color:#7cecff}
-.intro-card{
-  width:min(700px,calc(100vw - 28px))!important;
-  height:min(500px,calc(100vh - 28px));
-  padding:0!important;
-  overflow:hidden;
-  display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto;
-}
-.intro-head{padding:12px 16px;background:linear-gradient(90deg,#0a3558,#082441);border-bottom:2px solid #2bd8ff}
-.intro-head .brand{font-size:10px}.intro-head h3{margin:4px 0 0;font-size:18px}
-.intro-transmission{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:16px;align-items:stretch;min-height:0}
-.intro-nova-frame{min-height:0;height:100%;border:2px solid #2bd8ff;border-radius:13px;overflow:hidden;background:#03172d;box-shadow:0 0 18px #2bd8ff33}
-.intro-nova-frame img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block}
-.intro-message{
-  position:relative;
-  border:2px solid #2d7196;
-  border-radius:14px;
-  background:linear-gradient(180deg,#f7fdff 0%,#edfaff 100%);
-  color:#082542;
-  padding:72px 24px 24px;
-  min-height:0;
-  overflow:auto;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 28px rgba(49,215,255,.05);
-}
-.intro-message:before{
-  content:"";
-  position:absolute;
-  left:-15px;
-  top:42%;
-  width:26px;
-  height:26px;
-  background:#f3fcff;
-  border-left:2px solid #2d7196;
-  border-bottom:2px solid #2d7196;
-  transform:rotate(45deg)
-}
-.intro-step-title{
-  position:absolute;
-  left:24px;
-  right:24px;
-  top:19px;
-  z-index:2;
-  font-size:10.5px;
-  letter-spacing:2.3px;
-  font-weight:900;
-  color:#0874a4;
-  margin:0;
-  padding-bottom:12px;
-  border-bottom:1px solid rgba(20,128,171,.22);
-}
-.intro-text{
-  position:relative;
-  z-index:1;
-  max-width:520px;
-  margin-top:4px;
-  padding-left:16px;
-  border-left:3px solid #2bd8ff;
-  font-size:19px;
-  line-height:1.52;
-  letter-spacing:.08px;
-  font-weight:700;
-  color:#0b2846;
-  text-wrap:pretty;
-}
-.intro-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px 16px}
-.intro-dots{display:flex;gap:6px;align-items:center}.intro-dot{width:7px;height:7px;border-radius:50%;background:#174d6b;border:1px solid #2a7598}.intro-dot.active{background:#65eaff;box-shadow:0 0 9px #31d7ff}
-.intro-actions{display:flex;gap:8px}
-
+.intro-panel{margin-bottom:12px;padding:14px;border:2px solid #2bd8ff;border-radius:14px;background:#0a2947}
+.intro-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.intro-heading h2{margin:0;font-size:clamp(19px,3vw,25px)}
+.intro-step{color:var(--cyan2);font-size:12px;font-weight:900}
+.intro-text{max-width:65ch;margin:8px 0 12px;color:#e5faff;font-size:clamp(15px,2vw,18px);line-height:1.45}
+.intro-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.intro-actions button{min-height:44px}
+.room-directive{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid #247ba5;border-radius:9px;background:#0a2947;color:#e5faff;font-size:15px;line-height:1.45}
+.room-directive strong{color:var(--cyan2)}
+#fuelModal .emergency-card{max-height:calc(100dvh - 36px);overflow:auto}
 .mission-sheet{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:stretch}
 .sheet-panel{border:2px solid #1d6188;border-radius:14px;background:#f5fbff;color:#09233d;overflow:hidden}
 .sheet-panel-title{padding:9px 12px;background:linear-gradient(90deg,#0c355a,#0b4d73);color:#fff;font-size:13px;font-weight:900;letter-spacing:.8px;border-bottom:2px solid #2bd8ff}
@@ -325,7 +258,6 @@ button:not(:disabled):not(.locked):active{
 .answer-panel .input-panel{margin-top:0}
 .sheet-online{grid-column:1/-1}
 @media(max-width:720px){
- .intro-card{height:min(470px,calc(100vh - 20px))}.intro-transmission{grid-template-columns:105px 1fr;padding:11px;gap:10px}.intro-nova-frame{min-height:0}.intro-message{min-height:0;padding:60px 15px 15px}.intro-step-title{left:15px;right:15px;top:14px;font-size:9.5px;letter-spacing:1.7px;padding-bottom:9px}.intro-text{font-size:15px;line-height:1.5;padding-left:11px;border-left-width:2px}
  .mission-sheet{grid-template-columns:1fr}.success-panel,.answer-panel,.sheet-online{grid-column:1}
  .nova-sheet-body{grid-template-columns:105px 1fr;min-height:220px}.mission-nova-frame{min-height:190px}.nova-speech{font-size:12px}
 }
@@ -405,8 +337,23 @@ button:not(:disabled):not(.locked):active{
 </head>
 <body>
 <div class="app">
+  <section id="introPanel" class="intro-panel" aria-labelledby="introHeading" hidden>
+    <div class="intro-heading">
+      <h2 id="introHeading" tabindex="-1"></h2>
+      <span id="introStep" class="intro-step"></span>
+    </div>
+    <p class="intro-text" id="introText"></p>
+    <div class="intro-actions">
+      <button class="secondary" id="introPrev" hidden>← BACK</button>
+      <button class="primary" id="introNext">NEXT →</button>
+    </div>
+  </section>
   <div id="engineView" class="view active">
     <section class="engine-shell">
+      <div class="engine-controls">
+        <button class="engine-menu-btn" id="openMenu">☰ MENU</button>
+        <button class="engine-terminal-btn" id="openTerminal">MISSION TERMINAL →</button>
+      </div>
       <div class="engine-map-wrap" id="secretHeader">
         <img id="engineMapBase" class="engine-map-base" alt="Project Starfall damaged engine map">
         <img id="repairCore" class="repair-overlay repair-core" data-repair="1" alt="" aria-hidden="true">
@@ -522,13 +469,11 @@ button:not(:disabled):not(.locked):active{
           </g>
         </svg>
         <div class="core-chamber-glow" aria-hidden="true"></div>
-        <button class="engine-menu-btn" id="openMenu">☰ MENU</button>
         <div class="damage-fx fx-core" data-fx="1"><span class="smoke"></span><span class="smoke s2"></span><span class="spark"></span><span class="spark s2"></span><span class="spark s3"></span></div>
         <div class="damage-fx fx-routing" data-fx="2"><span class="smoke"></span><span class="smoke s2"></span><span class="spark"></span><span class="spark s2"></span><span class="spark s3"></span></div>
         <div class="damage-fx fx-cooling" data-fx="3"><span class="smoke"></span><span class="smoke s2"></span><span class="spark"></span><span class="spark s2"></span><span class="spark s3"></span></div>
         <div class="damage-fx fx-nav" data-fx="4"><span class="smoke"></span><span class="smoke s2"></span><span class="spark"></span><span class="spark s2"></span><span class="spark s3"></span></div>
         <div class="damage-fx fx-comms" data-fx="5"><span class="smoke"></span><span class="smoke s2"></span><span class="spark"></span><span class="spark s2"></span><span class="spark s3"></span></div>
-        <button class="engine-terminal-btn" id="openTerminal">MISSION TERMINAL →</button>
       </div>
       <div class="engine-status-row">
         <div class="engine-status"><span class="dot"></span><span id="shipStatus">5 SYSTEMS OFFLINE</span></div>
@@ -537,7 +482,7 @@ button:not(:disabled):not(.locked):active{
       </div>
     </section>
     <button class="launch" id="launchBtn">INITIATE LAUNCH SEQUENCE</button>
-    <div class="footer">SAME CREW • BRIGHTER WORLDS • BUILD 21</div>
+    <div class="footer">SAME CREW • BRIGHTER WORLDS • BUILD 22</div>
   </div>
 
   <div id="terminalView" class="view">
@@ -608,29 +553,6 @@ button:not(:disabled):not(.locked):active{
   </div>
 </div>
 
-<div class="modal" id="introModal">
-  <div class="modal-card intro-card">
-    <div class="intro-head">
-      <div class="brand">PROJECT: STARFALL • NOVA TRANSMISSION</div>
-      <h3 id="introHeading">EMERGENCY ACTIVATION</h3>
-    </div>
-    <div class="intro-transmission">
-      <div class="intro-nova-frame"><img id="introNova" alt="NOVA hologram"></div>
-      <div class="intro-message">
-        <div class="intro-step-title" id="introStepTitle">NOVA // EMERGENCY ACTIVATION</div>
-        <div class="intro-text" id="introText"></div>
-      </div>
-    </div>
-    <div class="intro-footer">
-      <div class="intro-dots" id="introDots"></div>
-      <div class="intro-actions">
-        <button class="secondary" id="introPrev" style="display:none">← BACK</button>
-        <button class="primary" id="introNext">NEXT →</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="modal" id="fuelModal">
   <div class="modal-card emergency-card" style="width:min(760px,100%);position:relative">
     <button class="secondary" id="fuelClose" style="position:absolute;right:12px;top:12px;z-index:3;padding:7px 10px">✕ CLOSE</button>
@@ -638,11 +560,12 @@ button:not(:disabled):not(.locked):active{
     <div class="mv-kicker">PROJECT: STARFALL • NOVA TRANSMISSION</div>
     <h3>FUEL RESERVES CRITICAL</h3>
     <div class="mission-sheet">
+      <p class="room-directive">Go to <strong>Emergency Fuel Supply</strong>. Form a crew line from there to the reserve container in <strong>Cooling System Emergency</strong>.</p>
       <div class="sheet-panel">
         <div class="sheet-panel-title">NOVA BRIEFING</div>
         <div class="nova-sheet-body">
           <div class="mission-nova-frame"><img class="mission-nova-img" alt="NOVA hologram"></div>
-          <div class="nova-speech">Crew, we are running low on fuel! We need to activate the Emergency Fuel Supply, transfer the fuel to the reserve container, fill the container, and collect the Fuel Chip. Work together, keep the line steady, and move the fuel quickly!</div>
+          <div class="nova-speech">Crew, we are running low on fuel! Pass fuel along your crew line to the reserve container. When the fuel reaches the marked line, collect the Fuel Chip.</div>
         </div>
       </div>
       <div class="sheet-panel">
@@ -650,8 +573,8 @@ button:not(:disabled):not(.locked):active{
         <div class="rules-body">
           <div class="rule-row"><div class="rule-num">1</div><div class="rule-text">Activate the Emergency Fuel Supply.</div></div>
           <div class="rule-row"><div class="rule-num">2</div><div class="rule-text">Pass the fuel along your crew line.</div></div>
-          <div class="rule-row"><div class="rule-num">3</div><div class="rule-text">Fill the reserve container.</div></div>
-          <div class="rule-row"><div class="rule-num">4</div><div class="rule-text">Take the Fuel Chip.</div></div>
+          <div class="rule-row"><div class="rule-num">3</div><div class="rule-text">Fill the reserve container to the marked line.</div></div>
+          <div class="rule-row"><div class="rule-num">4</div><div class="rule-text">Once the fuel reaches the marked line, take the Fuel Chip.</div></div>
         </div>
       </div>
       <div class="success-panel">
@@ -729,6 +652,7 @@ const PREVIEW_ALL_MISSIONS=false;
 const FUEL_CODE='4827';
 const COOLANT_CODE='429163';
 const COMMS_CHANNEL='EDEN';
+const ROUTING_SYMBOL_CODE='116'; // Antenna, then Heartbeat on the Symbol Equations page.
 const GAME_MASTER_PIN='1801';
 // Set to the deployed Supabase Edge Function URL to enable customer purchase-code validation.
 // While blank, the live app stays in owner/testing mode and opens the launcher directly.
@@ -736,11 +660,11 @@ const ACCESS_API_URL='https://txqomkghtxfhwvvhjpbo.supabase.co/functions/v1/star
 const OWNER_ACCESS_API_URL='https://txqomkghtxfhwvvhjpbo.supabase.co/functions/v1/starfall-access';
 const OWNER_ACCESS_MODE=new URLSearchParams(window.location.search).get('owner')==='1';
 const missions=[
- {id:1,title:'POWER CORE',desc:'Cross the laser field and verify the replacement core'},
- {id:2,title:'POWER ROUTING',desc:'Solve the routing logic and restore power flow'},
- {id:3,title:'COOLING SYSTEM',desc:'Rebuild the coolant route and recover the activation code'},
- {id:4,title:'NAVIGATION ARRAY',desc:'Rebuild the Star Chart and verify the safe route'},
- {id:5,title:'COMMUNICATIONS',desc:'Repair the decoder and identify the communication channel'}
+ {id:1,room:'Power Core Recovery',title:'POWER CORE',desc:'Cross the laser field and verify the replacement core'},
+ {id:2,room:'Power Routing',title:'POWER ROUTING',desc:'Solve the routing logic and restore power flow'},
+ {id:3,room:'Cooling System Emergency',title:'COOLING SYSTEM',desc:'Rebuild the coolant route and recover the activation code'},
+ {id:4,room:'Navigation Array',title:'NAVIGATION ARRAY',desc:'Rebuild the Star Chart and verify the safe route'},
+ {id:5,room:'Communications Array',title:'COMMUNICATIONS',desc:'Repair the decoder and identify the communication channel'}
 ];
 
 let raw=localStorage.getItem('starfallProgress');
@@ -751,11 +675,12 @@ let state={
  completed:Number(parsed.completed)||0,
  navVerified:!!parsed.navVerified,
  fuelVerified:parsed.fuelVerified===undefined ? (Number(parsed.completed)>=5) : !!parsed.fuelVerified,
+ routingSymbolsVerified:!!parsed.routingSymbolsVerified,
  introSeen:!!parsed.introSeen
 };
 function save(){localStorage.setItem('starfallProgress',JSON.stringify(state))}
 function hasMissionProgress(){
- return state.completed>0 || state.navVerified || state.fuelVerified || state.introSeen;
+ return state.completed>0 || state.navVerified || state.fuelVerified || state.routingSymbolsVerified || state.introSeen;
 }
 function showLauncher(){
  const has=hasMissionProgress();
@@ -873,11 +798,9 @@ function completeMission(id){
  save();render();show('engineView');
 }
 const introMessages=[
- {heading:'EMERGENCY ACTIVATION',title:'NOVA // EMERGENCY ACTIVATION',text:'Emergency systems online… Scanning… Multiple life signs detected. That is fortunate.'},
- {heading:'NOVA INTRODUCTION',title:'NOVA // SHIP AI',text:'I am NOVA, the ship’s Navigation and Operations Virtual Assistant.'},
- {heading:'NEW CREW',title:'NOVA // CREW ASSIGNMENT',text:'Our ship has crash-landed. You are now the emergency repair crew.'},
- {heading:'ENGINE MAP',title:'NOVA // DAMAGE REPORT',text:'Five major systems are damaged. We will repair them one at a time. The Engine Map shows which systems are still offline and which repairs are online.'},
- {heading:'MISSION TERMINAL',title:'NOVA // YOUR FIRST MISSION',text:'Open the Mission Terminal to receive each briefing. Complete the physical challenge, then enter the answer or code you discover. Begin with Mission 1: Power Core Recovery.'}
+ {heading:'NOVA • Engine Room',view:'engineView',text:'Crew, our ship has crash-landed. Five systems are damaged. The Engine Map shows what’s offline. As you make repairs, the damaged parts light up and the progress bar fills.'},
+ {heading:'Mission Terminal',view:'terminalView',text:'Tap Mission Terminal from the Engine Room to read NOVA’s briefing. After each challenge, enter the answer you found here. Your next mission opens as you restore the ship.'},
+ {heading:'Find your mission room',view:'terminalView',text:'Each briefing tells you which room to go to. Follow the room signs, solve the challenge there, and use the Mission Terminal to report back. Start with Power Core Recovery.'}
 ];
 let introIndex=0;
 function novaImageSrc(){
@@ -885,18 +808,24 @@ function novaImageSrc(){
  return img?img.src:'';
 }
 function renderIntro(){
- const m=introMessages[introIndex];
- document.getElementById('introHeading').textContent=m.heading;
- document.getElementById('introStepTitle').textContent=m.title;
- document.getElementById('introText').textContent=m.text;
- document.getElementById('introNova').src=novaImageSrc();
- document.getElementById('introPrev').style.display=introIndex===0?'none':'inline-block';
+ const slide=introMessages[introIndex];
+ show(slide.view);
+ const heading=document.getElementById('introHeading');
+ heading.textContent=slide.heading;
+ document.getElementById('introStep').textContent=(introIndex+1)+' / '+introMessages.length;
+ document.getElementById('introText').textContent=slide.text;
+ document.getElementById('introPrev').hidden=introIndex===0;
  document.getElementById('introNext').textContent=introIndex===introMessages.length-1?'OPEN MISSION TERMINAL →':'NEXT →';
- const dots=document.getElementById('introDots');dots.innerHTML='';
- introMessages.forEach(function(_,i){const d=document.createElement('span');d.className='intro-dot'+(i===introIndex?' active':'');dots.appendChild(d)});
+ heading.focus();
 }
 function showIntro(){
- introIndex=0;renderIntro();document.getElementById('introModal').classList.add('show');
+ introIndex=0;
+ renderTerminal();
+ document.getElementById('introPanel').hidden=false;
+ document.getElementById('engineView').inert=true;
+ document.getElementById('terminalView').inert=true;
+ window.scrollTo(0,0);
+ renderIntro();
 }
 function showFuelEmergency(){
  if(state.fuelVerified)return;
@@ -987,17 +916,27 @@ function missionBriefData(id){
    ],
    success:'When all children have crossed safely, recover the replacement Power Core. Find the serial number on the Core, then enter it below to verify the replacement.'
  };
- if(id===2)return {
-   briefing:'Crew, the Power Core is online, but power is not reaching the ship systems. The routing network was damaged in the crash. Rebuild the connections so power can flow through the ship again.',
-   rules:[
-    'Use the Symbol Equations page to recover the missing routing information.',
-    'Study the Diagnostic Clues carefully.',
-    'Determine which numbered port belongs to each ship system.',
-    'Draw the correct system-to-port connections on the Power Routing puzzle.',
-    'Enter the five final port values below.'
-   ],
-   success:'When all five system connections are solved, enter the final port value for Reactor, Navigation, Communications, Life Support, and Defense.'
- };
+ if(id===2){
+   if(!state.routingSymbolsVerified && state.completed<2)return {
+     briefing:'Crew, the Power Core is installed, but power still isn’t reaching the ship. The crash mixed up the routing links and two symbols went missing. Solve the Symbol Equations to recover them.',
+     rules:[
+      'Work through the Symbol Equations page from top to bottom.',
+      'Find the values of Antenna and Heartbeat.',
+      'Enter both values as one number, with Antenna first and Heartbeat second. Leave no spaces.'
+     ],
+     success:'Verify your number in the Mission Terminal to unlock Part 2.'
+   };
+   return {
+     briefing:'You recovered both missing symbols. Now restore the routing links so power can reach all five ship systems.',
+     rules:[
+      'Get the Power Routing puzzle and the Diagnostic Clues.',
+      'Draw the two recovered symbols in their matching numbered ports.',
+      'Use all five clues to match each system to its correct port. Draw the connections with a pencil or marker.',
+      'Return to the Mission Terminal and enter the five port values.'
+     ],
+     success:'When all five connections are verified, Power Routing comes back online.'
+   };
+ }
  if(id===3)return {
    briefing:'Crew, the engine temperature is critical. The coolant line has broken into multiple sections. Find the usable pipe pieces and rebuild a continuous route before the reactors overheat.',
    rules:[
@@ -1031,11 +970,11 @@ function missionBriefData(id){
    success:'When the correct channel is entered, the Communications Array comes back online.'
  };
 }
-function briefHTML(id){
- const d=missionBriefData(id);
+function briefHTML(m){
+ const d=missionBriefData(m.id);
  let rules='';
  d.rules.forEach(function(rule,i){rules+='<div class="rule-row"><div class="rule-num">'+(i+1)+'</div><div class="rule-text">'+rule+'</div></div>'});
- return '<div class="mission-sheet">'+
+ return '<div class="mission-sheet"><p class="room-directive">Go to <strong>'+m.room+'</strong> for this mission.</p>'+
    '<div class="sheet-panel"><div class="sheet-panel-title">NOVA BRIEFING</div><div class="nova-sheet-body">'+
    '<div class="mission-nova-frame"><img class="mission-nova-img" alt="NOVA hologram"></div><div class="nova-speech">'+d.briefing+'</div></div></div>'+
    '<div class="sheet-panel"><div class="sheet-panel-title">MISSION RULES</div><div class="rules-body">'+rules+'</div></div>'+
@@ -1044,10 +983,11 @@ function briefHTML(id){
 function openMission(m){
  show('missionView');
  document.getElementById('mvKicker').textContent='PROJECT: STARFALL • MISSION '+m.id;
- document.getElementById('mvTitle').textContent=m.title;
+ const routingPart=m.id===2 && state.completed<2 ? (state.routingSymbolsVerified?' • PART 2':' • PART 1') : '';
+ document.getElementById('mvTitle').textContent=m.title+routingPart;
  const s=missionState(m.id);
  document.getElementById('mvStatus').textContent=s==='complete'?'SYSTEM STATUS: ONLINE':'SYSTEM STATUS: MISSION ACTIVE';
- let html=briefHTML(m.id);
+ let html=briefHTML(m);
 
  if(s==='complete'){
    html+='<div class="sheet-online"><div class="successbox"><strong>SYSTEM ONLINE</strong><br>This repair has been verified and recorded by NOVA.</div></div></div>';
@@ -1057,13 +997,18 @@ function openMission(m){
    '<input id="coreSerialInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="••••••"><button id="coreSerialSubmit" class="primary">VERIFY</button></div>'+
    '<div id="m1msg" class="msg">Awaiting replacement core serial...</div></div></div></div>';
  }
+ else if(m.id===2 && !state.routingSymbolsVerified){
+   html+='<div class="answer-panel"><div class="input-panel"><label class="input-label" for="routingSymbols">PART 1 • EQUATION CODE</label>'+
+   '<form id="routingSymbolsForm" class="code-row"><input id="routingSymbols" class="code-input" inputmode="numeric" maxlength="3" autocomplete="off" required><button class="primary">UNLOCK PART 2</button></form>'+
+   '<div id="routingSymbolsMessage" class="msg" role="status">Awaiting equation code...</div></div></div></div>';
+ }
  else if(m.id===2){
    html+='<div class="answer-panel"><div class="input-panel"><div class="input-label">MISSION ANSWER • POWER ROUTING PORT VALUES</div>'+
-   '<div class="routing-grid"><label>Reactor</label><input id="rReactor" inputmode="numeric"></div>'+
-   '<div class="routing-grid"><label>Navigation</label><input id="rNavigation" inputmode="numeric"></div>'+
-   '<div class="routing-grid"><label>Communications</label><input id="rCommunications" inputmode="numeric"></div>'+
-   '<div class="routing-grid"><label>Life Support</label><input id="rLife" inputmode="numeric"></div>'+
-   '<div class="routing-grid"><label>Defense</label><input id="rDefense" inputmode="numeric"></div>'+
+   '<div class="routing-grid"><label for="rReactor">Reactor</label><input id="rReactor" inputmode="numeric"></div>'+
+   '<div class="routing-grid"><label for="rNavigation">Navigation</label><input id="rNavigation" inputmode="numeric"></div>'+
+   '<div class="routing-grid"><label for="rCommunications">Communications</label><input id="rCommunications" inputmode="numeric"></div>'+
+   '<div class="routing-grid"><label for="rLife">Life Support</label><input id="rLife" inputmode="numeric"></div>'+
+   '<div class="routing-grid"><label for="rDefense">Defense</label><input id="rDefense" inputmode="numeric"></div>'+
    '<div class="actions"><button id="routingVerify" class="primary">VERIFY ROUTING</button></div><div id="m2msg" class="msg">Awaiting routing solution...</div></div></div></div>';
  }
  else if(m.id===3){
@@ -1097,7 +1042,23 @@ function bindMission(id,s){
      else{setMsg('m1msg','SERIAL NOT RECOGNIZED • CHECK THE REPLACEMENT CORE',false);input.value=''}
    };
  }
- if(id===2){
+ if(id===2 && !state.routingSymbolsVerified){
+   document.getElementById('routingSymbolsForm').onsubmit=function(event){
+     event.preventDefault();
+     if(document.getElementById('routingSymbols').value.trim()!==ROUTING_SYMBOL_CODE){
+       setMsg('routingSymbolsMessage','CODE NOT RECOGNIZED • CHECK ANTENNA AND HEARTBEAT',false);
+       return;
+     }
+     state.routingSymbolsVerified=true;
+     save();
+     openMission(missions.find(function(m){return m.id===id}));
+     const title=document.getElementById('mvTitle');
+     title.tabIndex=-1;
+     title.focus();
+     window.scrollTo(0,0);
+   };
+ }
+ else if(id===2){
    document.getElementById('routingVerify').onclick=function(){
      const ok=String(document.getElementById('rReactor').value).trim()==='9' &&
        String(document.getElementById('rNavigation').value).trim()==='11' &&
@@ -1164,6 +1125,7 @@ function renderParent(){
    b.onclick=function(){
      state.completed=m.id;
      state.navVerified=m.id>=4;
+     state.routingSymbolsVerified=m.id>=2;
      state.fuelVerified=m.id>=5;
      state.introSeen=true;
      save();render();
@@ -1179,6 +1141,7 @@ function renderParent(){
        : 'Set progress: Fuel complete → Mission 5 ready';
      fuelSkip.onclick=function(){
        state.completed=4;
+       state.routingSymbolsVerified=true;
        state.navVerified=true;
        state.fuelVerified=true;
        state.introSeen=true;
@@ -1194,7 +1157,7 @@ function renderParent(){
  pg.appendChild(intro);
  const reset=document.createElement('button');reset.className='danger';reset.textContent='RESET GAME';
  reset.onclick=function(){
-   state={completed:0,navVerified:false,fuelVerified:false,introSeen:false};
+   state={completed:0,navVerified:false,fuelVerified:false,routingSymbolsVerified:false,introSeen:false};
    save();render();
    document.getElementById('parentModal').classList.remove('show');
    show('engineView');showIntro();
@@ -1206,8 +1169,11 @@ document.getElementById('introPrev').onclick=function(){if(introIndex>0){introIn
 document.getElementById('introNext').onclick=function(){
  if(introIndex<introMessages.length-1){introIndex++;renderIntro();return}
  state.introSeen=true;save();
- document.getElementById('introModal').classList.remove('show');
+ document.getElementById('introPanel').hidden=true;
+ document.getElementById('engineView').inert=false;
+ document.getElementById('terminalView').inert=false;
  renderTerminal();show('terminalView');
+ (document.querySelector('#missionGrid .current') || document.getElementById('terminalBack')).focus();
  if(state.completed>=4 && !state.fuelVerified)setTimeout(showFuelEmergency,250);
 };
 document.getElementById('fuelClose').onclick=function(){
@@ -1296,7 +1262,7 @@ document.getElementById('accessActivate').onclick=async function(){
 document.getElementById('accessCodeInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('accessActivate').click()});
 document.getElementById('launcherNew').onclick=function(){
  if(hasMissionProgress() && !window.confirm('Start a new STARFALL mission? Current progress on this device will be erased.'))return;
- state={completed:0,navVerified:false,fuelVerified:false,introSeen:false};
+ state={completed:0,navVerified:false,fuelVerified:false,routingSymbolsVerified:false,introSeen:false};
  save();render();
  document.getElementById('launcherModal').classList.remove('show');
  show('engineView');
